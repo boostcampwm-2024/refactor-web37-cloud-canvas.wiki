@@ -11,7 +11,7 @@
 간단한 블록같은 형태는 아래와 같은 공식으로 해결하였지만 복잡한 svg는 직접적으로 값을 구해서 svg를 이동하는 형태로 변경하였습니다.
 
 - 간단한 SVG(Block)
-```
+```typescript
 export const calculateBlockFacePoints = (size: Required<GridSize>) => {
     const { cols, rows, depth } = size;
 
@@ -57,7 +57,7 @@ export const calculateBlockFacePoints = (size: Required<GridSize>) => {
 };
 ```
 - 복잡한 SVG
-```
+```typescript
 import Stroke from '@/components/Svg/Stroke';
 import { GRID_WIDTH_3D } from '@/constants';
 import { GridSize } from '@/types';
