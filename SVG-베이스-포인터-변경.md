@@ -1,10 +1,10 @@
 # 문제
-클라우드 리소스의 2d와 3d의 svg가 서로 달랐기 때문에 위치는 동일하지만 실질적으로 그려지는 모습이 달랐습니다.
+클라우드 리소스의 2d와 3d의 svg가 서로 달랐기 때문에 위치는 동일하지만 실질적으로 그려지는 모습이 다른 문제가 발생하였다.
 
 <img width="287" alt="image" src="https://github.com/user-attachments/assets/7e1bf065-d548-4382-b246-cfc4196d3ad3" />
 <img width="237" alt="image" src="https://github.com/user-attachments/assets/cd29062f-23b7-4fa4-b5d3-38c7a427164b" />
 
-따라서 2d에서 3d로 변환할 때 svg마다 일정 크기(Z축)만큼 이동 연산이 필요했는데 각 리소스의 3d svg를 분석하여 그려지는 기준 좌표를 노드가 위치하는 좌표를 기준으로 그려지도록 변경하였습니다. 
+따라서 2d에서 3d로 변환할 때 svg마다 일정 크기(Z축)만큼 이동 연산이 필요했는데 각 리소스의 3d svg를 분석하여 그려지는 기준 좌표를 노드가 위치하는 좌표를 기준으로 그려지도록 변경
 
 <img width="964" alt="image" src="https://github.com/user-attachments/assets/00c6f63a-a11b-48e0-ba74-edba0f2cb406" />
 
