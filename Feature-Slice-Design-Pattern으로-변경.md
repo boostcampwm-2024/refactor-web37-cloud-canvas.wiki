@@ -27,7 +27,7 @@ FSD는 기능 단위로 모듈을 분리하고, 이를 계층 구조로 구성�
 
 ## eslint 적용
 ```javascript
-            '@typescript-eslint/consistent-type-imports': [
+'@typescript-eslint/consistent-type-imports': [
   'error',
   {
       prefer: 'type-imports',
