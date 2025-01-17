@@ -4,7 +4,7 @@
 - [2주차](https://github.com/boostcampwm-2024/refactor-web37-cloud-canvas/wiki/2%EC%A3%BC%EC%B0%A8-%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81-%EA%B3%84%ED%9A%8D)
 
 # 리팩토링 관련 문서
-- [FSD 적용](https://github.com/boostcampwm-2024/refactor-web37-cloud-canvas/wiki/Feature-Design-Pattern%EC%9C%BC%EB%A1%9C-%EB%B3%80%EA%B2%BD)
+- [FSD 적용](https://github.com/boostcampwm-2024/refactor-web37-cloud-canvas/wiki/Feature-Slice-Design-Pattern%EC%9C%BC%EB%A1%9C-%EB%B3%80%EA%B2%BD)
 - [화면 좌표계를 클라우드 좌표계로 변환](https://github.com/boostcampwm-2024/refactor-web37-cloud-canvas/wiki/%ED%99%94%EB%A9%B4-%EC%A2%8C%ED%91%9C%EA%B3%84%EB%A5%BC-%EA%B7%B8%EB%A6%AC%EB%93%9C-%EC%A2%8C%ED%91%9C%EA%B3%84%EB%A1%9C-%EB%B3%80%ED%99%98)
 - [SVG 베이스 포인터 변경](https://github.com/boostcampwm-2024/refactor-web37-cloud-canvas/wiki/SVG-%EB%B2%A0%EC%9D%B4%EC%8A%A4-%ED%8F%AC%EC%9D%B8%ED%84%B0-%EB%B3%80%EA%B2%BD)
 - [Edge 등각 투영](https://github.com/boostcampwm-2024/refactor-web37-cloud-canvas/wiki/Edge-%EB%93%B1%EA%B0%81-%ED%88%AC%EC%98%81)
