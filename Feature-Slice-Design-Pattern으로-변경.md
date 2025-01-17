@@ -26,166 +26,166 @@ FSD는 기능 단위로 모듈을 분리하고, 이를 계층 구조로 구성�
   - 라우팅은 app routing을 사용
 
 ## eslint 적용
-```
+```javascript
             '@typescript-eslint/consistent-type-imports': [
-                'error',
-                {
-                    prefer: 'type-imports',
-                    fixStyle: 'separate-type-imports',
-                },
-            ],
-            //INFO: 공개된 API만 사용하도록 제한
-            'no-restricted-imports': [
-                'error',
-                {
-                    patterns: [
-                        // Use public API only
-                        '@app/**',
-                        '@views/*/**',
-                        '@widgets/*/**',
-                        '@features/*/**',
-                        '@entities/*/**',
-                        '@shared/*/*/**',
+  'error',
+  {
+      prefer: 'type-imports',
+      fixStyle: 'separate-type-imports',
+  },
+  ],
+  //INFO: 공개된 API만 사용하도록 제한
+  'no-restricted-imports': [
+  'error',
+  {
+      patterns: [
+          // Use public API only
+          '@app/**',
+          '@views/*/**',
+          '@widgets/*/**',
+          '@features/*/**',
+          '@entities/*/**',
+          '@shared/*/*/**',
 
-                        '../**/app',
-                        '../**/views',
-                        '../**/widgets',
-                        '../**/features',
-                        '../**/entities',
-                        '../**/shared',
-                    ],
-                },
-            ],
-            'import/order': [
-                'error',
-                {
-                    alphabetize: { order: 'asc', caseInsensitive: true },
-                    'newlines-between': 'always',
-                    pathGroups: [
-                        '@app/**',
-                        '@views/**',
-                        '@widgets/**',
-                        '@features/**',
-                        '@entities/**',
-                        '@shared/**',
-                    ].map((pattern) => ({
-                        pattern,
-                        group: 'internal',
-                        position: 'after',
-                    })),
-                    pathGroupsExcludedImportTypes: ['builtin'],
-                    // 'builtin': Node.js의 내장 모듈 (예: fs, path)
-                    // 'external': 외부 라이브러리 (예: react, lodash)
-                    // 'internal': 프로젝트 내의 내부 모듈
-                    // 'parent': 상위 디렉토리에서 가져오는 모듈
-                    // 'sibling': 동일한 디렉토리에서 가져오는 모듈
-                    // 'index': 현재 디렉토리의 index 파일
-                    groups: [
-                        'builtin',
-                        'external',
-                        'internal',
-                        'parent',
-                        'sibling',
-                        'index',
-                    ],
-                },
-            ],
-            'import/no-restricted-paths': [
-                'error',
-                {
-                    zones: [
-                        // /views/
-                        {
-                            target: 'src/views',
-                            from: 'src/app',
-                        },
-                        // Cross import
-                        {
-                            target: 'src/views/*/**/*',
-                            from: 'src/views/*/index.ts',
-                        },
+          '../**/app',
+          '../**/views',
+          '../**/widgets',
+          '../**/features',
+          '../**/entities',
+          '../**/shared',
+      ],
+  },
+  ],
+  'import/order': [
+  'error',
+  {
+      alphabetize: { order: 'asc', caseInsensitive: true },
+      'newlines-between': 'always',
+      pathGroups: [
+          '@app/**',
+          '@views/**',
+          '@widgets/**',
+          '@features/**',
+          '@entities/**',
+          '@shared/**',
+      ].map((pattern) => ({
+          pattern,
+          group: 'internal',
+          position: 'after',
+      })),
+      pathGroupsExcludedImportTypes: ['builtin'],
+      // 'builtin': Node.js의 내장 모듈 (예: fs, path)
+      // 'external': 외부 라이브러리 (예: react, lodash)
+      // 'internal': 프로젝트 내의 내부 모듈
+      // 'parent': 상위 디렉토리에서 가져오는 모듈
+      // 'sibling': 동일한 디렉토리에서 가져오는 모듈
+      // 'index': 현재 디렉토리의 index 파일
+      groups: [
+          'builtin',
+          'external',
+          'internal',
+          'parent',
+          'sibling',
+          'index',
+      ],
+  },
+  ],
+  'import/no-restricted-paths': [
+  'error',
+  {
+      zones: [
+          // /views/
+          {
+              target: 'src/views',
+              from: 'src/app',
+          },
+          // Cross import
+          {
+              target: 'src/views/*/**/*',
+              from: 'src/views/*/index.ts',
+          },
 
-                        // widgets
-                        {
-                            target: 'src/widgets',
-                            from: 'src/app',
-                        },
-                        {
-                            target: 'src/widgets',
-                            from: 'src/views',
-                        },
-                        // Cross import
-                        {
-                            target: 'src/widgets/*/**/*',
-                            from: 'src/widgets/*/index.ts',
-                        },
+          // widgets
+          {
+              target: 'src/widgets',
+              from: 'src/app',
+          },
+          {
+              target: 'src/widgets',
+              from: 'src/views',
+          },
+          // Cross import
+          {
+              target: 'src/widgets/*/**/*',
+              from: 'src/widgets/*/index.ts',
+          },
 
-                        // features
-                        {
-                            target: 'src/features',
-                            from: 'src/app',
-                        },
-                        {
-                            target: 'src/features',
-                            from: 'src/views',
-                        },
-                        {
-                            target: 'src/features',
-                            from: 'src/widgets',
-                        },
-                        // Cross import
-                        {
-                            target: 'src/features/*/**/*',
-                            from: 'src/features/*/index.ts',
-                        },
+          // features
+          {
+              target: 'src/features',
+              from: 'src/app',
+          },
+          {
+              target: 'src/features',
+              from: 'src/views',
+          },
+          {
+              target: 'src/features',
+              from: 'src/widgets',
+          },
+          // Cross import
+          {
+              target: 'src/features/*/**/*',
+              from: 'src/features/*/index.ts',
+          },
 
-                        // entities
-                        {
-                            target: 'src/entities',
-                            from: 'src/app',
-                        },
-                        {
-                            target: 'src/entities',
-                            from: 'src/views',
-                        },
-                        {
-                            target: 'src/entities',
-                            from: 'src/widgets',
-                        },
-                        {
-                            target: 'src/entities',
-                            from: 'src/features',
-                        },
-                        // Cross import
-                        {
-                            target: 'src/entities/*/**/*',
-                            from: 'src/entities/*/index.ts',
-                        },
+          // entities
+          {
+              target: 'src/entities',
+              from: 'src/app',
+          },
+          {
+              target: 'src/entities',
+              from: 'src/views',
+          },
+          {
+              target: 'src/entities',
+              from: 'src/widgets',
+          },
+          {
+              target: 'src/entities',
+              from: 'src/features',
+          },
+          // Cross import
+          {
+              target: 'src/entities/*/**/*',
+              from: 'src/entities/*/index.ts',
+          },
 
-                        // shared
-                        {
-                            target: 'src/shared',
-                            from: 'src/app',
-                        },
-                        {
-                            target: 'src/shared',
-                            from: 'src/views',
-                        },
-                        {
-                            target: 'src/shared',
-                            from: 'src/widgets',
-                        },
-                        {
-                            target: 'src/shared',
-                            from: 'src/features',
-                        },
-                        {
-                            target: 'src/shared',
-                            from: 'src/entities',
-                        },
-                    ],
-                },
-            ],
+          // shared
+          {
+              target: 'src/shared',
+              from: 'src/app',
+          },
+          {
+              target: 'src/shared',
+              from: 'src/views',
+          },
+          {
+              target: 'src/shared',
+              from: 'src/widgets',
+          },
+          {
+              target: 'src/shared',
+              from: 'src/features',
+          },
+          {
+              target: 'src/shared',
+              from: 'src/entities',
+          },
+      ],
+  },
+],
 ```
 
 각 계층관의 제한된 참조를 eslint를 통해 검사할 수 있도록 설정하였다. 
